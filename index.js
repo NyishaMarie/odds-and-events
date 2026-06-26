@@ -41,6 +41,25 @@ function numberForm() {
     })
 }
 
+$form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const action = event.submitter.dataset.action;
+    if(action === "add") {
+        const data = new FormData($form);
+        const number = data.get("number");
+        if (number===null || number ==="") return;
+
+    addToBank(+number);
+    }else if(action==="sortOne") {
+        sortOne();
+    } else if (action==="sortAll") {
+        sortAll();
+    }
+    });
+
+    return $form;
+
+
 
 
 
